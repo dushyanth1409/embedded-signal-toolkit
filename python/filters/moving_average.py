@@ -1,9 +1,6 @@
-"""
-Moving Average Filter
-"""
+"""Moving Average Filter"""
 import numpy as np
 from collections import deque
-
 
 class MovingAverageFilter:
     def __init__(self, window: int = 10):
