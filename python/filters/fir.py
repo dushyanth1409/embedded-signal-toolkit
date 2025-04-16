@@ -39,3 +39,7 @@ class FIRFilter:
     def frequency_response(self):
         w, h = freqz(self.coeffs, worN=2048, fs=self.sample_rate)
         return w, 20 * np.log10(np.abs(h) + 1e-12)
+
+    def apply_realtime(self, signal: np.ndarray) -> np.ndarray:
+        """Apply filter without resetting state — for streaming use."""
+        return np.array([self.update(s) for s in signal])
